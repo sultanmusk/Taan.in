@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sultan Musk</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+        <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+        <link rel="manifest" href="site.webmanifest">
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+        <style>
+            .font-serif-custom {
+                font-family: 'Playfair Display', serif;
+            }
+
+            .fade-up {
+                opacity: 0;
+                transform: translateY(20px);
+                transition: all 0.8s ease-out;
+            }
+
+            .fade-up.active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            body {
+                overflow-x: hidden;
+            }
+        </style>
+    </head>
+    <body class="bg-[#8B5CF6] min-h-screen flex flex-col items-center p-6 md:p-8 text-white">
+        <header class="w-full max-w-lg flex justify-between items-center mb-10 md:mb-16">
+            <h1 class="text-2xl md:text-3xl font-serif-custom italic font-bold tracking-tight">Sultan</h1>
+            <button onclick="triggerAwesome()" class="bg-white/20 p-3 rounded-full backdrop-blur-md border border-white/30 hover:scale-110 active:scale-95 transition-all duration-300 group shadow-lg">
+                <i class='bx bxs-magic-wand text-2xl text-yellow-200 group-hover:rotate-12 transition-transform'></i>
+            </button>
+        </header>
+        <div class="relative mb-8 md:mb-10 fade-up" id="profile-img">
+            <div class="w-40 h-40 md:w-48 md:h-48 rounded-full border-[6px] border-white shadow-2xl overflow-hidden">
+                <img src="user.jpg" alt="Sultan Musk" class="w-full h-full object-cover">
+            </div>
+        </div>
+        <main class="text-center max-w-sm px-4 fade-up" id="profile-content">
+            <h2 class="text-4xl md:text-5xl font-serif-custom font-bold mb-6 md:mb-8">Sultan Musk</h2>
+            <p class="text-purple-100 text-base md:text-lg leading-relaxed mb-12 md:mb-20 opacity-90"> I am a passionate designer, developer, and digital creator who believes that great design is not just about how something looks, but how it feels and functions. </p>
+        </main>
+        <footer class="mt-auto flex space-x-6 md:space-x-10 pb-8 fade-up" id="profile-footer">
+            <a href="https://insta.openinapp.co/ek4jk" aria-label="Instagram" class="hover:scale-125 hover:text-white-300 transition-all duration-300">
+                <i class='bx bxl-instagram text-3xl md:text-4xl'></i>
+            </a>
+            <a href="https://telegram.openinapp.co/b88mg" aria-label="Telegram" class="hover:scale-125 hover:text-white-300 transition-all duration-300">
+                <i class='bx bxl-telegram text-3xl md:text-4xl'></i>
+            </a>
+            <a href="https://wa.openinapp.co/vll2d" aria-label="WhatsApp" class="hover:scale-125 hover:text-white-400 transition-all duration-300">
+                <i class='bx bxl-whatsapp text-3xl md:text-4xl'></i>
+            </a>
+            <a href="/cdn-cgi/l/email-protection#9feceaf3ebfef1f2eaecf4aadff8f2fef6f3b1fcf0f2" aria-label="Email" class="hover:scale-125 hover:text-white-200 transition-all duration-300">
+                <i class='bx bx-envelope text-3xl md:text-4xl'></i>
+            </a>
+        </footer>
+        <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+        <script>
+            // Staggered reveal animations
+            window.addEventListener('load', () => {
+                document.getElementById('profile-img').classList.add('active');
+                setTimeout(() => document.getElementById('profile-content').classList.add('active'), 200);
+                setTimeout(() => document.getElementById('profile-footer').classList.add('active'), 400);
+            });
+            // Confetti Effect
+            function triggerAwesome() {
+                const duration = 2 * 1000;
+                const end = Date.now() + duration;
+                (function frame() {
+                    confetti({
+                        particleCount: 5,
+                        angle: 60,
+                        spread: 55,
+                        origin: {
+                            x: 0,
+                            y: 0.8
+                        },
+                        colors: ['#ffffff', '#fde047', '#a78bfa']
+                    });
+                    confetti({
+                        particleCount: 5,
+                        angle: 120,
+                        spread: 55,
+                        origin: {
+                            x: 1,
+                            y: 0.8
+                        },
+                        colors: ['#ffffff', '#fde047', '#a78bfa']
+                    });
+                    if (Date.now() < end) {
+                        requestAnimationFrame(frame);
+                    }
+                }());
+            }
+        </script>
+        <script type="text/javascript">
+            var sc_project = 13184109;
+            var sc_invisible = 1;
+            var sc_security = "3ede971a";
+        </script>
+        <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+        <noscript>
+            <div class="statcounter">
+                <a title="Web Analytics" href="https://statcounter.com/" target="_blank">
+                    <img class="statcounter" src="https://c.statcounter.com/13184109/0/3ede971a/1/" alt="Web Analytics" referrerPolicy="no-referrer-when-downgrade">
+                </a>
+            </div>
+        </noscript>
+    </body>
+</html>
